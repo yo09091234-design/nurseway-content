@@ -1,0 +1,304 @@
+{
+  "character": "cat",
+  "canvas": {
+    "width": 1229,
+    "height": 1536
+  },
+  "naming": "L/R mean viewer left/right (not anatomical side)",
+  "layers": [
+    {
+      "name": "tail",
+      "file": "parts/tail.png",
+      "x": 144,
+      "y": 962,
+      "width": 236,
+      "height": 278,
+      "pivot": {
+        "x": 218,
+        "y": 218
+      },
+      "parent": "hips",
+      "z": 0,
+      "source": "original image cutout"
+    },
+    {
+      "name": "shoe_L",
+      "file": "parts/shoe_L.png",
+      "x": 343,
+      "y": 1329,
+      "width": 250,
+      "height": 140,
+      "pivot": {
+        "x": 131,
+        "y": 21
+      },
+      "parent": "leg_L",
+      "z": 1,
+      "source": "original image cutout"
+    },
+    {
+      "name": "shoe_R",
+      "file": "parts/shoe_R.png",
+      "x": 682,
+      "y": 1320,
+      "width": 280,
+      "height": 130,
+      "pivot": {
+        "x": 124,
+        "y": 20
+      },
+      "parent": "leg_R",
+      "z": 2,
+      "source": "original image cutout"
+    },
+    {
+      "name": "leg_L",
+      "file": "parts/leg_L.png",
+      "x": 357,
+      "y": 1178,
+      "width": 301,
+      "height": 191,
+      "pivot": {
+        "x": 163,
+        "y": 36
+      },
+      "parent": "hips",
+      "z": 3,
+      "source": "original image cutout"
+    },
+    {
+      "name": "leg_R",
+      "file": "parts/leg_R.png",
+      "x": 662,
+      "y": 1178,
+      "width": 296,
+      "height": 177,
+      "pivot": {
+        "x": 138,
+        "y": 36
+      },
+      "parent": "hips",
+      "z": 4,
+      "source": "original image cutout"
+    },
+    {
+      "name": "hips",
+      "file": "parts/hips.png",
+      "x": 358,
+      "y": 1098,
+      "width": 604,
+      "height": 203,
+      "pivot": {
+        "x": 302,
+        "y": 32
+      },
+      "parent": "root",
+      "z": 5,
+      "source": "original image cutout"
+    },
+    {
+      "name": "torso",
+      "file": "parts/torso.png",
+      "x": 354,
+      "y": 638,
+      "width": 619,
+      "height": 511,
+      "pivot": {
+        "x": 300,
+        "y": 468
+      },
+      "parent": "root",
+      "z": 6,
+      "source": "original image cutout"
+    },
+    {
+      "name": "upper_arm_L",
+      "file": "parts/upper_arm_L.png",
+      "x": 296,
+      "y": 697,
+      "width": 170,
+      "height": 225,
+      "pivot": {
+        "x": 130,
+        "y": 37
+      },
+      "parent": "torso",
+      "z": 7,
+      "source": "original image cutout"
+    },
+    {
+      "name": "forearm_L",
+      "file": "parts/forearm_L.png",
+      "x": 176,
+      "y": 710,
+      "width": 199,
+      "height": 198,
+      "pivot": {
+        "x": 162,
+        "y": 164
+      },
+      "parent": "upper_arm_L",
+      "z": 8,
+      "source": "original image cutout"
+    },
+    {
+      "name": "hand_L",
+      "file": "parts/hand_L.png",
+      "x": 155,
+      "y": 565,
+      "width": 171,
+      "height": 210,
+      "pivot": {
+        "x": 103,
+        "y": 191
+      },
+      "parent": "forearm_L",
+      "z": 9,
+      "source": "original image cutout"
+    },
+    {
+      "name": "upper_arm_R",
+      "file": "parts/upper_arm_R.png",
+      "x": 818,
+      "y": 642,
+      "width": 231,
+      "height": 246,
+      "pivot": {
+        "x": 58,
+        "y": 48
+      },
+      "parent": "torso",
+      "z": 10,
+      "source": "original image cutout"
+    },
+    {
+      "name": "forearm_R",
+      "file": "parts/forearm_R.png",
+      "x": 898,
+      "y": 806,
+      "width": 171,
+      "height": 258,
+      "pivot": {
+        "x": 96,
+        "y": 22
+      },
+      "parent": "upper_arm_R",
+      "z": 11,
+      "source": "original image cutout"
+    },
+    {
+      "name": "head",
+      "file": "parts/head.png",
+      "x": 231,
+      "y": 81,
+      "width": 783,
+      "height": 653,
+      "pivot": {
+        "x": 385,
+        "y": 631
+      },
+      "parent": "torso",
+      "z": 12,
+      "source": "original image cutout"
+    }
+  ],
+  "face": {
+    "mouth_atlas": "mouth_atlas_reference.png",
+    "mouth_overlays": [
+      {
+        "name": "MBP_closed",
+        "file": "face/mouth_MBP_closed.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      },
+      {
+        "name": "A_open",
+        "file": "face/mouth_A_open.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      },
+      {
+        "name": "E_wide",
+        "file": "face/mouth_E_wide.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      },
+      {
+        "name": "O_round",
+        "file": "face/mouth_O_round.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      },
+      {
+        "name": "U_small",
+        "file": "face/mouth_U_small.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      },
+      {
+        "name": "rest_small",
+        "file": "face/mouth_rest_small.png",
+        "x": 518,
+        "y": 401,
+        "width": 277,
+        "height": 260,
+        "parent": "head",
+        "source": "AI-generated alternate mouth/beak overlay; inspect and adjust position for final render"
+      }
+    ],
+    "eyes_open_reference": [
+      {
+        "name": "eye_L_open",
+        "file": "face/eye_L_open.png",
+        "x": 458,
+        "y": 441,
+        "width": 85,
+        "height": 85,
+        "pivot": {
+          "x": 40,
+          "y": 47
+        },
+        "parent": "head",
+        "z": 100,
+        "source": "original image cutout"
+      },
+      {
+        "name": "eye_R_open",
+        "file": "face/eye_R_open.png",
+        "x": 724,
+        "y": 367,
+        "width": 81,
+        "height": 87,
+        "pivot": {
+          "x": 42,
+          "y": 47
+        },
+        "parent": "head",
+        "z": 100,
+        "source": "original image cutout"
+      }
+    ],
+    "mode": "head already includes the original open eyes and open mouth. Only show one alternate mouth overlay, parented to head. Open eyes are provided for reference; true blink requires eyelid overlays or a mask."
+  },
+  "initial_pose": "original source pose; all transform angles=0"
+}
