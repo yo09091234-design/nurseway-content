@@ -1,0 +1,24 @@
+// 벤틸레이터 실습 캡처: node grab.js <vent-sim.html> (three는 로컬 사본으로 연결)
+const { chromium } = require('playwright'); const path=require('path');
+const FILE=process.argv[2], OUT=__dirname, THREE=process.env.THREE_DIR;
+(async()=>{ const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1280,height:900},deviceScaleFactor:2});
+if(THREE) await p.route(/cdn\.jsdelivr\.net\/npm\/three@0\.160\.0\/(.*)/, r=>{ const rel=r.request().url().split('three@0.160.0/')[1]; r.fulfill({path:THREE+'/'+rel, contentType:'application/javascript'}); });
+await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort()); await p.addInitScript(()=>{ try{ localStorage.setItem('nw-intro-seen','1'); }catch(e){} });
+await p.goto('file://'+FILE); await p.waitForTimeout(1500);
+await p.evaluate(()=>{ S=fresh('practice',1); render(); });
+const step=async()=>{ const st=await p.evaluate(()=>({t:[...targets()][0]||'', open:S.open, n:(nextStep()||{}).id}));
+  if(st.open==='order') return p.evaluate(()=>complete('order')); if(st.open==='patient') return p.evaluate(()=>complete('patient'));
+  if(!st.t) return p.waitForTimeout(300);
+  if(st.t.startsWith('tp:')) return p.evaluate(k=>trayPart(k), st.t.slice(3)); if(st.t.startsWith('tt:')) return p.evaluate(k=>traySlot(k), st.t.slice(3));
+  if(st.t.startsWith('k:')) return p.evaluate(k=>key(k), st.t.slice(2)); if(st.t.startsWith('s:')) return p.evaluate(s=>scr(s), st.t.slice(2)); return p.evaluate(id=>act(id), st.t); };
+const until=async(f)=>{ for(let i=0;i<500;i++){ if(await p.evaluate(f)) return; await step(); await p.waitForTimeout(20);} };
+await until(()=>S.open==='tray'); await p.evaluate(()=>{ trayPart('mem'); traySlot('vcov'); trayPart('filt'); render(); }); await p.waitForTimeout(400);
+await p.locator('#action').screenshot({path:OUT+'/v-tray.png'});
+await p.evaluate(()=>{ traySlot('elimb'); });
+await until(()=>S.done.has('start')); await p.waitForTimeout(2500);
+await p.locator('#ventCard').screenshot({path:OUT+'/v-screen.png'});
+await p.click('#s3dHome'); await p.waitForTimeout(2500); await p.locator('#s3d').screenshot({path:OUT+'/v-scene.png'});
+await until(()=>S.done.has('connect')); await p.waitForTimeout(2000); await p.locator('#s3d').screenshot({path:OUT+'/v-pt.png'});
+await p.evaluate(()=>{ S=fresh('practice',0); render(); }); await p.waitForTimeout(300); await p.locator('#panel').screenshot({path:OUT+'/v-cases.png'});
+await b.close(); })();

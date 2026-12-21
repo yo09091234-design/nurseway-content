@@ -1,0 +1,65 @@
+# 널스웨이 인스타 매일 제작 목록 (매일 캐러셀 1 + 릴스 1)
+위에서부터 하나씩. 만들면 [x] 표시하고 폴더 이름을 적는다. 다 쓰면 새 주제를 10개 더 채운다.
+
+## 캐러셀: 신규쌤 노트 #N (6장 + caption.txt, newbie-epNN/, newbie-ep01/src/build.py 복사)
+- [x] #1 신규간호사가 칭찬받는 습관 9 → newbie-ep01
+- [x] #2 신규가 자주 혼나는 순간 5가지 → newbie-ep02
+- [x] #3 첫 노티 전화, 이렇게 말해요 → newbie-ep03
+- [x] #4 빠뜨리지 않는 인계 순서 틀 → newbie-ep04
+- [x] #5 첫 독립 근무 전날 체크리스트 → newbie-ep05
+- [x] #6 신규 메모장 정리법 → newbie-ep06
+- [x] #7 투약 전 꼭 확인하는 습관 → newbie-ep07
+- [x] #8 보호자 응대, 이렇게 말해요 → newbie-ep08
+- [x] #9 근무 시간표 짜는 법 (시간 관리) → newbie-ep09
+- [x] #10 실수했을 때 보고하는 법 → newbie-ep10
+- [x] #11 선배에게 질문할 때 쓰는 문장 모음 → newbie-ep11
+- [x] #12 I/O 계산 실수 줄이기 → newbie-ep12
+- [x] #13 오프날 회복 루틴 → newbie-ep13
+- [x] #14 낙상 예방, 라운딩 때 보는 것 → newbie-ep14
+- [x] #15 욕창 예방 체위 변경 루틴 → newbie-ep15
+- [x] #16 V/S 이상할 때 먼저 할 일 → newbie-ep16
+- [x] #17 처방 받을 때 되묻는 법 (구두 처방) → newbie-ep17
+- [x] #18 입원 환자 받는 순서 → newbie-ep18
+- [x] #19 퇴원 교육 이렇게 해요 → newbie-ep19
+- [x] #20 수혈 전후 확인할 것 → newbie-ep20
+- [x] #21 근무 시작 30분 루틴 → newbie-ep21
+- [x] #22 혈당 재고 인슐린 주기 전 확인 → newbie-ep22
+- [x] #23 산소 요법 기구별 차이 → newbie-ep23
+- [x] #24 석션(흡인) 순서와 주의점 → newbie-ep24
+- [x] #25 수액 펌프 알람 대처 → newbie-ep25
+- [x] #26 검사 전 금식 안내 → newbie-ep26
+- [ ] #27 억제대 쓸 때 확인할 것
+- [ ] #28 손위생 5가지 순간
+- [ ] #29 통증 재평가 언제 어떻게
+- [ ] #30 임종 환자 보호자 곁에서
+
+## 릴스: 간호사 현실 #N (그림+자막, 15~20초, reality-reelNN/, reality-reel01/src 복사)
+- [x] #1 점심시간 현실 → reality-reel01
+- [x] #2 퇴근 10분 전 새 입원 → reality-reel02
+- [x] #3 나이트 새벽 4시 → reality-reel03
+- [x] #4 인계 시간 "그건 안 했어?" → reality-reel04
+- [x] #5 3교대 수면 패턴 → reality-reel05
+- [x] #6 신규 첫 노티 전화 → reality-reel06
+- [x] #7 화장실 갈 틈이 없다 → reality-reel07
+- [x] #8 오프인데 병원에서 온 전화 → reality-reel08
+- [x] #9 "간호사님 잠깐만요" 다섯 번 → reality-reel09
+- [x] #10 수액 펌프 알람 합창 → reality-reel10
+- [x] #11 "오늘 조용하네" 금지어 → reality-reel11
+- [x] #12 데이 출근 알람 5개 → reality-reel12
+- [x] #13 입사 첫 달 vs 1년 차 → reality-reel13
+- [x] #14 퇴근하고 집에 오면 기절 → reality-reel14
+- [x] #15 근무표 나오는 날 → reality-reel15
+- [x] #16 라운딩 중 쏟아지는 부탁 → reality-reel16
+- [x] #17 동기랑 눈빛만으로 대화 → reality-reel17
+- [x] #18 나이트 끝난 아침 햇살 → reality-reel18
+- [x] #19 차팅하다 퇴근 시간 지남 → reality-reel19
+- [x] #20 펜이 또 사라졌다 → reality-reel20
+- [x] #21 첫 IV 한 번에 성공한 날 → reality-reel21
+- [x] #22 명절에도 출근하는 우리 → reality-reel22
+- [x] #23 퇴근했는데 콜벨 소리가 들린다 → reality-reel23
+- [x] #24 인계 5분 전 폭풍 차팅 → reality-reel24
+- [x] #25 마스크 자국 그대로 퇴근길 → reality-reel25
+- [x] #26 휴가 신청 눈치 게임 → reality-reel26
+- [ ] #27 첫 월급날
+- [ ] #28 다 식어 버린 커피
+- [ ] #29 퇴근길 보상 쇼핑

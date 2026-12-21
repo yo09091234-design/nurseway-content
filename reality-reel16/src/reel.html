@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../../card-news/joonganma/template/series.css">
+<style>
+:root{--teal:#2A86C6;--navy:#123047;--sub:#5B6B78}
+html,body{margin:0;background:#fff}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'NSK';word-break:keep-all;
+ background:linear-gradient(180deg,#CDE9FA 0%,#E6F4FD 40%,#F6FBFF 100%)}
+.top{position:absolute;top:110px;left:80px;right:80px;display:flex;align-items:center;gap:18px}
+.logo{font-family:'Jua';font-size:34px;background:var(--navy);color:#fff;padding:10px 26px;border-radius:40px}
+.logo b{color:#8CCBF0;font-weight:400}
+.ep{font-family:'NSK';font-weight:700;font-size:32px;color:var(--teal)}
+.bar{position:absolute;top:200px;left:80px;right:80px;height:10px;border-radius:6px;background:#fff}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--teal)}
+.cap{position:absolute;top:280px;left:80px;right:80px;font-family:'Jua';font-size:92px;line-height:1.18;color:var(--navy);text-align:center}
+.cap b{color:var(--teal);font-weight:400}
+.cap .s{display:block;font-family:'NSK';font-weight:700;font-size:40px;color:var(--sub);margin-top:18px}
+.stage{position:absolute;top:640px;left:80px;right:80px;height:760px;background:#fff;border-radius:48px;box-shadow:0 18px 50px rgba(42,110,170,.16);overflow:hidden}
+.em{position:absolute;line-height:1;transform-origin:50% 60%}
+.bub{position:absolute;background:var(--teal);color:#fff;font-weight:900;font-size:46px;padding:24px 36px;border-radius:40px;white-space:nowrap}
+.bub.w{background:#fff;color:var(--navy);box-shadow:0 10px 30px rgba(42,110,170,.18)}
+.mon{position:absolute;left:150px;top:150px;width:620px;height:400px;background:#0E1E2B;border-radius:30px;padding:30px;box-sizing:border-box;color:#7CF29A;font-weight:900}
+.mon .l{font-size:34px;color:#8FA6B8}
+.mon .v{font-size:150px;line-height:1}
+.mon svg{position:absolute;left:30px;right:30px;bottom:40px}
+.clock{position:absolute;right:40px;top:36px;font-family:'Jua';font-size:56px;color:var(--teal);background:#E6F3FC;padding:8px 26px;border-radius:30px}
+.todo{position:absolute;left:120px;top:110px;right:120px}
+.todo div{font-size:44px;font-weight:700;color:var(--navy);padding:16px 0;border-bottom:3px dashed #D7E8F5}
+.todo div b{color:var(--teal)}
+.chip{position:absolute;font-family:"Jua";font-size:110px;width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.room{position:absolute;font-family:"Jua";font-size:44px;color:#fff;background:#E0674F;padding:10px 26px;border-radius:30px}
+.site{position:absolute;left:0;right:0;top:1460px;text-align:center;font-weight:700;font-size:34px;color:var(--teal)}
+.note{position:absolute;left:0;right:0;top:1520px;text-align:center;font-size:26px;color:#8796A2}
+</style></head><body><div id="v">
+<div class="top"><span class="logo">NURSE<b>WAY</b></span><span class="ep">간호사 현실 #16</span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="cap" id="cap"></div>
+<div class="stage" id="stage"></div>
+<div class="site">www.nurseway.co.kr</div>
+</div>
+<script src="../../assets/nurse.js"></script>
+<script>
+const N=(m,x,y,id="n",w=300)=>`<div class="em" id="${id}" style="left:${x}px;top:${y}px">${nurse(m,w)}</div>`;
+const T=19;
+const S=[
+ [0,3,'라운딩 한 바퀴에<br><b>부탁이 몇 개?</b><span class="s">간호사라면 공감</span>',
+  '<div class="em" id="a" style="left:120px;top:300px;font-size:250px">📋</div>'+N('smile',520,330,'b')],
+ [3,5.5,'1호실<br><b>"물 좀 주세요"</b>',
+  '<div class="clock">1개째</div>'+N('happy',90,330)+'<div class="em" id="a" style="left:560px;top:360px;font-size:220px">🥤</div><div class="bub w" id="c" style="left:100px;top:80px">"네, 금방요!"</div>'],
+ [5.5,8,'2호실<br><b>"이불 좀 덮어 줘요"</b>',
+  '<div class="clock">2개째</div>'+N('smile',90,330)+'<div class="em" id="a" style="left:560px;top:360px;font-size:220px">🛏️</div><div class="bub w" id="c" style="left:100px;top:80px">"네네!"</div>'],
+ [8,10.5,'3호실<br><b>"수액 언제 끝나요?"</b>',
+  '<div class="clock">3개째</div>'+N('tired',90,330)+'<div class="em" id="a" style="left:560px;top:360px;font-size:220px">💧</div><div class="bub w" id="c" style="left:100px;top:80px">"확인해 볼게요!"</div>'],
+ [10.5,13,'복도에서<br><b>"간호사님, 이것도요"</b>',
+  '<div class="clock">7개째</div>'+N('shock',90,330)+'<div class="em" id="a" style="left:560px;top:360px;font-size:220px">🔔</div><div class="bub w" id="c" style="left:100px;top:80px">"또요?!"</div>'],
+ [13,15.5,'스테이션 도착<br><b>원래 하려던 건…?</b>',
+  '<div class="clock">10개째</div>'+N('tired',90,330)+'<div class="em" id="a" style="left:560px;top:360px;font-size:220px">❓</div><div class="bub w" id="c" style="left:100px;top:80px">"뭐였더라…"</div>'],
+ [15.5,19,'라운딩 한 바퀴<br><b>부탁은 열 개</b> 💙',
+  N('smile',390,30,'a',200)+'<div class="bub" id="c" style="left:90px;top:330px">라운딩 최고 기록은? 댓글로!</div><div class="bub w" id="b" style="left:90px;top:500px;font-size:40px;line-height:1.35">V/S 이상할 때 먼저 할 일은<br>오늘 카드뉴스에 💙</div>'],
+];
+let cur=-1;
+const ease=p=>1-Math.pow(1-Math.min(1,Math.max(0,p)),3);
+const pop=(el,p)=>{if(!el)return;const k=ease(p/0.25);el.style.transform=`scale(${0.6+0.4*k})`;el.style.opacity=Math.min(1,Math.max(0,p/0.15))};
+const shake=(el,lt,amp)=>{if(el)el.style.transform=`rotate(${Math.sin(lt*40)*amp}deg)`};
+window.setT=t=>{
+ document.getElementById('bar').style.width=(100*t/T)+'%';
+ const i=S.findIndex(s=>t>=s[0]&&t<s[1]);const k=i<0?S.length-1:i;const s=S[k];
+ if(k!==cur){cur=k;document.getElementById('cap').innerHTML=s[2];document.getElementById('stage').innerHTML=s[3]}
+ const lt=t-s[0],p=lt/(s[1]-s[0]);
+ const cap=document.getElementById('cap');cap.style.transform=`translateY(${(1-ease(lt/0.35))*40}px)`;cap.style.opacity=Math.min(1,lt/0.25);
+ const nn=document.getElementById('n');if(nn)pop(nn,p*1.5);
+ const a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c');
+ if(k===0){shake(a,lt,8);b.style.opacity=lt>0.5?1:0}
+ if(k>=1&&k<=3){pop(a,p);c.style.opacity=lt>0.5?1:0}
+ if(k===4){shake(a,lt,18);c.style.opacity=lt>0.2?1:0}
+ if(k===5){a.style.transform=`rotate(${Math.sin(lt*3)*10}deg)`;c.style.opacity=lt>0.6?1:0}
+ if(k===6){a.style.transform=`rotate(${Math.sin(lt*3)*4}deg)`;c.style.opacity=lt>0.5?1:0;b.style.opacity=lt>1.3?1:0}
+};
+setT(0);
+</script></body></html>
