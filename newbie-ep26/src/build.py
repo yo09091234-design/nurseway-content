@@ -9,6 +9,10 @@ CSS = os.path.relpath(os.path.join(HERE, "..", "..", "..", "..", "card-news", "j
 SITE = "www.nurseway.co.kr"
 N = 6
 EP = "신규쌤 노트 #26"
+# 프리셉터 캐릭터(사용자 요청 2026-12-21): 홀수 편 고양이, 짝수 편 부엉이. 그림은 ../../assets/preceptor/
+PRE = "owl"
+PRE_NAME = {"cat": "고양이 선생님", "owl": "부엉이 선생님"}[PRE]
+PRE_IMG = os.path.relpath(os.path.join(HERE, "..", "..", "assets", "preceptor", PRE + ".png"), HERE)
 
 STYLE = f"""<link rel="stylesheet" href="{CSS}"><style>
 :root{{--teal:#2A86C6;--teal-soft:#E0EFFA;--mint:#8CCBF0}}
@@ -37,6 +41,14 @@ body{{background:#fff}}
 .certwrap{{position:absolute;right:88px;bottom:130px;width:430px;transform:rotate(3deg)}}
 .certwrap img{{width:100%;border-radius:26px;box-shadow:0 18px 40px rgba(18,48,71,.22);display:block}}
 .foot .src{{font-size:26px}}
+.card{{position:relative}}
+.pre-cv{{position:absolute;right:64px;top:150px;width:330px;filter:drop-shadow(0 14px 22px rgba(42,110,170,.18))}}
+.cv .lead,.cv .kick,.cv h1{{max-width:600px}}
+.pre-say{{display:flex;gap:22px;align-items:center;background:#fff;border-radius:32px;padding:20px 30px;margin-top:26px;box-shadow:0 8px 26px rgba(42,110,170,.10)}}
+.pre-say .face{{flex:0 0 120px;height:120px;border-radius:50%;background:#E6F4FD;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}}
+.pre-say .face img{{width:150%;margin-top:4px}}
+.pre-say small{{display:block;font-size:24px;font-weight:900;color:var(--teal);margin-bottom:4px}}
+.pre-say p{{margin:0;font-size:29px;line-height:1.45;color:var(--ink)}}
 
 .bub{{position:relative;max-width:760px;background:#fff;border-radius:34px;padding:26px 34px;font-size:34px;font-weight:700;color:var(--navy);box-shadow:0 10px 30px rgba(42,110,170,.14);line-height:1.4}}
 .bub small{{display:block;font-size:24px;font-weight:700;color:var(--teal);margin-bottom:6px}}
@@ -79,6 +91,15 @@ def item(ic, term, sub, desc):
             f'<p class="desc">{desc}</p></div></div>')
 
 
+def pre_cv():
+    return f'<img class="pre-cv" src="{PRE_IMG}" alt="">'
+
+
+def pre_say(text):
+    return (f'<div class="pre-say"><div class="face"><img src="{PRE_IMG}" alt=""></div>'
+            f'<div><small>{PRE_NAME} 한마디</small><p>{text}</p></div></div>')
+
+
 def sec(no, ko, en):
     return f'<div class="sec"><span class="no">{no}</span><div><h1>{ko}</h1><div class="en2">{en}</div></div></div>'
 
@@ -90,12 +111,14 @@ def bub(who, text, me=False):
 PAGES = {}
 
 PAGES["01"] = f"""<div class="card cv">{hd(1)}
+{pre_cv()}
 <div class="kick">"물도 안 돼요?" 라는 질문에</div>
 <h1><b>검사 전</b><br>금식 안내</h1>
 <p class="lead">언제부터 · 무엇까지 · 약은?<br>세 가지만 정확히 말해요.</p>
 <div class="chat">
 {bub("환자분", "내일 검사라던데, 물은 마셔도 돼요?")}
 {bub("나", "음… 확인하고 알려 드릴게요 😥", me=True)}
+{bub(PRE_NAME, "괜찮아요, 같이 정리해 봐요 😊")}
 </div>
 <div class="cta" style="margin-top:40px"><span class="l">⏰ 언제부터</span><span class="l">🚫 무엇까지</span><span class="l">💊 약은?</span></div>
 {ft(1)}</div>"""
@@ -150,6 +173,7 @@ PAGES["06"] = f"""<div class="card">{hd(6)}
 <h3>검사 전 금식 안내</h3>
 <p>✅ 처방: 검사 이름 · 시간 · 금식 범위<br>✅ 먹던 약 · 수액 처방 확인<br>✅ 언제부터 · 무엇까지 · 약 · 언제까지<br>✅ 환자에게 다시 말해 보게 하기<br>✅ 표지판 · 식사 보류 · 기록 · 인계<br>✅ 당뇨 · 어르신은 더 자주 살피기</p>
 </div>
+{pre_say("모르는 건 \"확인하고 알려 드릴게요\"가 정답이에요. 추측해서 말하는 게 제일 위험해요.")}
 <div class="note">선생님만의 <b>금식 안내 멘트</b>도 댓글로 알려 주세요 💬</div>
 <div class="note" style="margin-top:22px;background:#fff">다음 편 예고 👉 <b>억제대 쓸 때 확인할 것</b></div>
 <div class="cta"><span class="l">🔖 저장하고 근무 전에 보기</span><span>➕ 팔로우</span></div>
