@@ -158,19 +158,19 @@ PAGES["05"] = card(5, f"""
 
 PAGES["06"] = card(6, f"""
 <h2><span class="no">05</span> 한 장 정리</h2>
-<div class="chk" style="padding:22px 32px;font-size:30px">
+<div class="chk" style="padding:18px 30px;font-size:28px;margin-top:22px">
 <b>전</b> ① 환자 만지기 전 ② 청결 · 무균 처치 전<br>
 <b>후</b> ③ 체액 노출 후 ④ 환자 만진 뒤 ⑤ 주변 만진 뒤<br>
 장갑 벗은 뒤에도 손위생 · 소독제는 마를 때까지
 </div>
-<div class="chk" style="margin-top:12px;background:#fff;border:3px solid var(--line);padding:18px 32px;font-size:29px">
+<div class="chk" style="margin-top:12px;background:#fff;border:3px solid var(--line);padding:14px 30px;font-size:27px">
 <b>자주 놓치는 순간</b><br>
 · 펌프 알람 끄고 바로 옆 환자에게 갈 때<br>
 · 장갑 낀 손으로 차트 · 전화기를 만질 때
 </div>
 <p class="note" style="margin-top:12px;color:var(--ink)">도움이 됐다면 <b style="color:var(--mint)">저장</b>해 두고, <b style="color:var(--mint)">동기들에게도 공유</b>해 주세요!</p>
-<div class="cta" style="margin-top:12px"><span class="l">저장해 두기</span><span>동기에게 공유하기</span></div>
-<p class="note" style="margin-top:12px;background:none;padding:0">다음 꿀팁 → <b style="color:var(--mint)">통증 재평가 언제 어떻게</b></p>
+<div class="cta" style="margin-top:12px"><span class="l">저장해 두기</span><span class="l">동기에게 공유하기</span><span>팔로우</span></div>
+<p class="note" style="margin-top:12px;background:none;padding:0;color:var(--ink)"><b style="color:var(--mint)">널스웨이</b>를 팔로우하고 매일매일 올라오는 꿀팁 받아 가세요!<br><span style="color:var(--sub)">다음 꿀팁 → <b style="color:var(--mint)">통증 재평가 언제 어떻게</b></span></p>
 """, extra=corner("병실 <b>들어갈 때 한 번, 나올 때 한 번</b>. 이것만 지켜도 5가지 순간 대부분이 챙겨져요.", sm=True), stage_top=296)
 
 
