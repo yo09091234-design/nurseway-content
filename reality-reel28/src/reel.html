@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../../../card-news/joonganma/template/series.css">
+<style>
+/* 새 민트 스타일(style-2027, 2026-12-22 사용자) 첫 릴스 */
+:root{--mint:#40B29A;--ink:#223A34;--sub:#5F6E69;--soft:#E8F8F2;--line:#CDEBDF}
+html,body{margin:0;background:#fff}
+#v{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'NSK';word-break:keep-all;background:var(--soft)}
+.top{position:absolute;top:110px;left:0;right:0;text-align:center}
+.label{font-size:44px;font-weight:900;color:var(--mint);letter-spacing:.01em}
+.ep{font-weight:700;font-size:30px;color:var(--sub);margin-top:10px}
+.bar{position:absolute;top:250px;left:80px;right:80px;height:10px;border-radius:6px;background:#fff}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--mint)}
+.cap{position:absolute;top:310px;left:70px;right:70px;font-weight:900;font-size:88px;line-height:1.2;color:var(--ink);text-align:center;letter-spacing:-.02em}
+.cap b{color:var(--mint);font-weight:900}
+.cap .s{display:block;font-weight:700;font-size:40px;color:var(--sub);margin-top:18px;letter-spacing:0}
+.stage{position:absolute;top:660px;left:70px;right:70px;height:760px;background:#fff;border-radius:64px;overflow:hidden}
+.em{position:absolute;line-height:1;transform-origin:50% 60%}
+.bub{position:absolute;background:var(--mint);color:#fff;font-weight:900;font-size:46px;padding:24px 36px;border-radius:40px;white-space:nowrap}
+.bub.w{background:#fff;color:var(--ink);border:4px solid var(--mint)}
+.bub small{display:block;font-size:26px;color:var(--mint)}
+.clock{position:absolute;right:40px;top:36px;font-weight:900;font-size:52px;color:var(--mint);background:var(--soft);padding:8px 26px;border-radius:30px}
+.cup{position:absolute;right:70px;bottom:60px;font-size:30px;font-weight:900;color:var(--sub);text-align:center}
+.cup .m{width:200px;height:22px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:10px}
+.cup .m i{display:block;height:100%;border-radius:12px}
+.site{position:absolute;left:0;right:0;top:1480px;text-align:center;font-weight:700;font-size:34px;color:var(--sub)}
+.note{position:absolute;left:0;right:0;top:1536px;text-align:center;font-size:26px;color:#8796A2}
+</style></head><body><div id="v">
+<div class="top"><div class="label">NURSE WAY</div><div class="ep">간호사 현실 #28</div></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="cap" id="cap"></div>
+<div class="stage" id="stage"></div>
+<div class="site">www.nurseway.co.kr</div>
+</div>
+<script src="../../assets/nurse.js"></script>
+<script>
+// 새 스타일: 간호사 스크럽을 민트로(공용 nurse.js는 그대로 두고 이 편에서만 색 바꾸기)
+const _nurse=window.nurse;window.nurse=(m,w)=>_nurse(m,w).split('#2A86C6').join('#5FC3A8').split('#1F6FA8').join('#3FA58A');
+// 프리셉터: 홀수 편 cat(웨이 선생님), 짝수 편 owl(나이 선생님). 그림은 변형 없이.
+const PRE='owl', PRE_NAME={cat:'웨이 선생님',owl:'나이 선생님'}[PRE];
+const P=(x,y,id='a',w=250)=>`<div class="em" id="${id}" style="left:${x}px;top:${y}px"><img src="../../assets/preceptor/${PRE}.png" style="width:${w}px;display:block"></div>`;
+const N=(m,x,y,id="n",w=300)=>`<div class="em" id="${id}" style="left:${x}px;top:${y}px">${nurse(m,w)}</div>`;
+// 커피 온도 막대 (따뜻함 → 식음)
+const CUP=(pct,col,txt)=>`<div class="cup">${txt}<div class="m"><i style="width:${pct}%;background:${col}"></i></div></div>`;
+const T=19;
+const S=[
+ [0,3,'출근길에 산<br><b>따뜻한 라떼</b><span class="s">간호사라면 공감</span>',
+  N('happy',90,330,'b')+'<div class="em" id="a" style="left:560px;top:330px;font-size:230px">☕</div>'+CUP(100,'#F29B6B','커피 온도')],
+ [3,5.5,'한 모금만…<br><b>콜벨 울림</b>',
+  '<div class="clock">07:30</div>'+N('shock',90,330)+'<div class="em" id="a" style="left:580px;top:360px;font-size:200px">🔔</div><div class="bub w" id="c" style="left:100px;top:80px">"네, 지금 갈게요!"</div>'+CUP(85,'#F29B6B','커피 온도')],
+ [5.5,8,'투약 시간<br><b>커피는 잠깐 대기</b>',
+  '<div class="clock">09:00</div>'+N('smile',90,330)+'<div class="em" id="a" style="left:580px;top:380px;font-size:190px">💊</div><div class="bub w" id="c" style="left:100px;top:80px">"조금만 기다려 줘"</div>'+CUP(65,'#F2B46B','커피 온도')],
+ [8,10.5,'알람 · 검사 · 전화<br><b>또 미뤄짐</b>',
+  '<div class="clock">11:00</div>'+N('tired',90,330)+'<div class="em" id="a" style="left:580px;top:370px;font-size:200px">🚨</div><div class="bub w" id="c" style="left:100px;top:80px">"커피 어디 뒀더라…"</div>'+CUP(40,'#C9C27A','커피 온도')],
+ [10.5,13,'드디어 한 모금<br><b>…차갑다</b>',
+  '<div class="clock">14:30</div>'+N('tired',90,330)+'<div class="em" id="a" style="left:580px;top:370px;font-size:200px">🧊</div><div class="bub w" id="c" style="left:100px;top:80px">"아이스 라떼가 됐네"</div>'+CUP(8,'#8FC7E8','커피 온도')],
+ [13,15.5,'그래도<br><b>환자분은 안정</b>',
+  '<div class="clock">15:00</div>'+N('happy',90,330)+'<div class="em" id="a" style="left:580px;top:370px;font-size:200px">💚</div><div class="bub w" id="c" style="left:100px;top:80px">"오늘도 무사히!"</div>'],
+ [15.5,19,'식은 커피<br><b>오늘도 수고했어요</b>',
+  P(80,40)+'<div class="bub w" id="d" style="left:340px;top:70px;font-size:38px;line-height:1.35"><small>'+PRE_NAME+'</small>커피는 식어도 괜찮아요<br>물 한 잔은 꼭 챙겨요</div><div class="bub" id="c" style="left:80px;top:380px">선생님 커피는 몇 시에 식었어요?</div><div class="bub w" id="b" style="left:80px;top:540px;font-size:40px;line-height:1.35">손위생 5가지 순간은<br>오늘 카드뉴스에 정리했어요</div>'],
+];
+let cur=-1;
+const ease=p=>1-Math.pow(1-Math.min(1,Math.max(0,p)),3);
+const pop=(el,p)=>{if(!el)return;const k=ease(p/0.25);el.style.transform=`scale(${0.6+0.4*k})`;el.style.opacity=Math.min(1,Math.max(0,p/0.15))};
+const shake=(el,lt,amp)=>{if(el)el.style.transform=`rotate(${Math.sin(lt*40)*amp}deg)`};
+window.setT=t=>{
+ document.getElementById('bar').style.width=(100*t/T)+'%';
+ const i=S.findIndex(s=>t>=s[0]&&t<s[1]);const k=i<0?S.length-1:i;const s=S[k];
+ if(k!==cur){cur=k;document.getElementById('cap').innerHTML=s[2];document.getElementById('stage').innerHTML=s[3]}
+ const lt=t-s[0],p=lt/(s[1]-s[0]);
+ const cap=document.getElementById('cap');cap.style.transform=`translateY(${(1-ease(lt/0.35))*40}px)`;cap.style.opacity=Math.min(1,lt/0.25);
+ const nn=document.getElementById('n');if(nn)pop(nn,p*1.5);
+ const a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c');
+ if(k===0){a.style.transform=`translateY(${Math.sin(lt*4)*10}px)`;b.style.opacity=1}
+ if(k===1||k===3){shake(a,lt,k===1?14:8);c.style.opacity=lt>0.5?1:0}
+ if(k===2||k===4||k===5){pop(a,p);c.style.opacity=lt>0.5?1:0}
+ if(k===6){a.style.transform=`rotate(${Math.sin(lt*3)*3}deg)`;const d=document.getElementById('d');d.style.opacity=lt>0.3?1:0;c.style.opacity=lt>0.9?1:0;b.style.opacity=lt>1.6?1:0}
+};
+setT(0);
+</script></body></html>
