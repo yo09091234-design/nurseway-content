@@ -23,13 +23,15 @@ def rows(key):
         if m and key in m.group(3): out.append(f"| {m.group(1)} | [{m.group(2)}]({m.group(3)}/) |")
     return out
 readme = ["# 널스웨이 인스타 콘텐츠", "",
- "@nurseway_official 에 올리는 캐러셀과 릴스를 모아 둔 곳이에요. 매일 아침 새 편이 자동으로 추가돼요.", "",
- "- **캐러셀 '신규쌤 노트'**: `newbie-epNN/` 안의 01~06.png(1080×1350)와 caption.txt",
- "- **릴스 '간호사 현실'**: `reality-reelNN/` 안의 mp4(1080×1920), cover.jpg, caption.txt",
+ "@nurseway_official 에 올리는 캐러셀과 릴스를 모아 둔 곳이에요. 매일 아침 새 캐러셀이 자동으로 추가돼요.", "",
+ "- **캐러셀 '신규간호사 꿀팁'(리뉴얼, 2026-12-23~)**: `tip-epNN/` 안의 01~06.png(1080×1350)와 caption.txt. 매일 1편",
+ "- **(지난) 캐러셀 '신규쌤 노트'**: `newbie-epNN/`",
+ "- **(지난) 릴스 '간호사 현실'**: `reality-reelNN/` 안의 mp4(1080×1920), cover.jpg, caption.txt (2026-12-23 중단)",
  "- **오픈 홍보 · 이벤트**: `*-open/`, `events/`, `dream-newbie/`, `mcg-dose/` 등",
  "- 다음에 만들 주제 순서표: [daily-plan.md](daily-plan.md)", "",
- "## 캐러셀 · 신규쌤 노트", "", "| 편 | 주제 |", "|---|---|", *rows("newbie-ep"), "",
- "## 릴스 · 간호사 현실", "", "| 편 | 주제 |", "|---|---|", *rows("reality-reel"), "",
+ "## 캐러셀 · 신규간호사 꿀팁 (리뉴얼)", "", "| 편 | 주제 |", "|---|---|", *rows("tip-ep"), "",
+ "## (지난) 캐러셀 · 신규쌤 노트", "", "| 편 | 주제 |", "|---|---|", *rows("newbie-ep"), "",
+ "## (지난) 릴스 · 간호사 현실", "", "| 편 | 주제 |", "|---|---|", *rows("reality-reel"), "",
  "각 폴더의 `src/`는 다시 만들 때 쓰는 원본이에요(만드는 환경의 공용 템플릿을 함께 써요). 동기화는 `tools/sync.py`.", ""]
 open(os.path.join(DST, "README.md"), "w", encoding="utf-8").write("\n".join(readme))
 print("synced")
