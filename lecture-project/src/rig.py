@@ -10,7 +10,7 @@ from PIL import Image
 PACK = _os.path.join(ROOT, "assets/puppet")
 
 
-def load(path, erode=2):
+def load(path, erode=1):
     a = np.array(Image.open(path).convert("RGBA")).astype(np.float32)
     if erode:   # 오려 낸 가장자리의 흰 테두리 줄이기
         a[..., 3] = np.minimum(a[..., 3], cv2.erode(a[..., 3], np.ones((2 * erode + 1, 2 * erode + 1), np.uint8)))
@@ -34,7 +34,8 @@ def S(sx, sy):
 class Rig:
     def __init__(self, who, content_h, pad=0.10):
         self.who = who
-        m = json.load(open(f"{PACK}/{who}/rig_manifest.json"))
+        with open(f"{PACK}/{who}/rig_manifest.json", encoding="utf-8") as f:
+            m = json.load(f)
         self.m = m
         ref = np.array(Image.open(f"{PACK}/{who}/assembled_reference.png").convert("RGBA"))
         ys, xs = np.nonzero(ref[..., 3] > 10)
@@ -60,7 +61,7 @@ class Rig:
     def _make_lids(self):
         head = self.by["head"]; hi = self.img["head"]
         out = {}
-        for k in (0.5, 1.0):
+        for k in (0.25, 0.5, 0.75, 1.0):
             lids = []
             for e in self.eyes:
                 ex, ey = e["x"] - head["x"], e["y"] - head["y"]
@@ -96,23 +97,27 @@ class Rig:
         return out
 
     def world(self, pose):
-        """pose: {'root': (dx, dy, deg), 'breath': v, layer_name: deg, 'head_dy': v}"""
+        """Rigid local pivot rotations, inherited from the manifest parent.
+
+        Legacy breath/head_dy keys are accepted; no scale or detached head
+        translation is applied. Static output sizing remains uniform.
+        """
         W = {}
         dx, dy, rd = pose.get("root", (0, 0, 0))
         fx = (self.bb[0] + self.bb[2]) / 2; fy = self.bb[3]
-        W["root"] = T(dx, dy) @ T(fx, fy) @ R(rd) @ T(-fx, -fy)
+        W["root"] = T(dx, dy) @ T(fx, fy) @ R(max(-24.0, min(24.0, rd))) @ T(-fx, -fy)
 
         def get(n):
             if n in W:
                 return W[n]
             l = self.by[n]
             px, py = l["x"] + l["pivot"]["x"], l["y"] + l["pivot"]["y"]
-            M = T(px, py) @ R(pose.get(n, 0.0)) @ T(-px, -py)
-            if n == "torso" and pose.get("breath"):
-                b = pose["breath"]
-                M = M @ T(px, py) @ S(1 - b * 0.4, 1 + b) @ T(-px, -py)
-            if n == "head" and pose.get("head_dy"):
-                M = T(0, pose["head_dy"]) @ M
+            # All joints are rigid, including the chest. Keep legacy breath
+            # as a tiny angular cue rather than stretching attached layers.
+            a = float(pose.get(n, 0.0))
+            if n == "torso":
+                a += max(-0.4, min(0.4, float(pose.get("breath", 0.0)) * 30))
+            M = T(px, py) @ R(max(-24.0, min(24.0, a))) @ T(-px, -py)
             W[n] = get(l["parent"]) @ M
             return W[n]
         for l in self.layers:
@@ -120,12 +125,62 @@ class Rig:
         return W
 
     def _draw(self, out, img, A):
+        # Warp the transformed sprite's bounding rectangle only. Pixel geometry
+        # is identical to a full-size warp; the 2px margin covers interpolation.
         h, w = out.shape[:2]
-        warped = cv2.warpAffine(img, A[:2], (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
-        out *= (1 - warped[..., 3:4] / 255.0)
-        out += warped
+        ih, iw = img.shape[:2]
+        corners = A @ np.array([[0, iw, iw, 0], [0, 0, ih, ih], [1, 1, 1, 1]])
+        x0 = max(0, int(math.floor(corners[0].min())) - 2)
+        y0 = max(0, int(math.floor(corners[1].min())) - 2)
+        x1 = min(w, int(math.ceil(corners[0].max())) + 2)
+        y1 = min(h, int(math.ceil(corners[1].max())) + 2)
+        if x0 >= x1 or y0 >= y1:
+            return
+        local = (T(-x0, -y0) @ A)[:2]
+        warped = cv2.warpAffine(img, local, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR,
+                                borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        dst = out[y0:y1, x0:x1]
+        dst *= (1 - warped[..., 3:4] / 255.0)
+        dst += warped
+
+    def _draw_mouth(self, out, W, mouth):
+        # The original head already smiles. Close the inactive speaker's mouth
+        # using the existing overlay; never expose a second mouth underneath.
+        name = mouth if mouth else "MBP_closed"
+        if name not in self.mouth:
+            return
+        o, im = self.mouth[name]
+        prev = getattr(mouth, "previous", None)
+        mix = float(getattr(mouth, "mix", 1.0))
+        if prev in self.mouth and 0.0 < mix < 1.0:
+            po, pim = self.mouth[prev]
+            if (po["x"], po["y"], pim.shape) == (o["x"], o["y"], im.shape):
+                # Single premultiplied RGBA overlay, not two stacked patches.
+                im = pim * (1 - mix) + im * mix
+        self._draw(out, im, self.Sout @ W["head"] @ T(o["x"], o["y"]))
+
+    def _draw_lids(self, out, W, blink):
+        k = max(0.0, min(1.0, float(blink))) * 4
+        if k <= 0:
+            return
+        lo = int(k)
+        hi = min(4, lo + 1)
+        f = k - lo
+        a = self.lids.get(lo / 4, [])
+        b = self.lids.get(hi / 4, [])
+        if lo == 0:
+            for im, x, y in b:
+                self._draw(out, im * f, self.Sout @ W["head"] @ T(x, y))
+            return
+        for i, (im, x, y) in enumerate(a):
+            if f > 0 and i < len(b):
+                nxt, nx, ny = b[i]
+                if (nx, ny, nxt.shape) == (x, y, im.shape):
+                    im = im * (1 - f) + nxt * f
+            self._draw(out, im, self.Sout @ W["head"] @ T(x, y))
 
     def render(self, pose, mouth=None, blink=0.0):
+        """Same call contract; mouth is a name (or None for closed idle)."""
         W = self.world(pose)
         out = np.zeros((self.H, self.W, 4), np.float32)
         for l in self.layers:
@@ -133,10 +188,6 @@ class Rig:
             A = self.Sout @ W[n] @ T(l["x"], l["y"])
             self._draw(out, self.img[n], A)
             if n == "head":
-                if mouth:
-                    o, im = self.mouth[mouth]
-                    self._draw(out, im, self.Sout @ W["head"] @ T(o["x"], o["y"]))
-                if blink > 0.2:
-                    for im, x, y in self.lids[1.0 if blink > 0.75 else 0.5]:
-                        self._draw(out, im, self.Sout @ W["head"] @ T(x, y))
+                self._draw_mouth(out, W, mouth)
+                self._draw_lids(out, W, blink)
         return out
