@@ -78,7 +78,7 @@
 - 말하는 캐릭터: 나이 선생님(부엉이)
 - 웨이 대사: 없음
 - 나이 대사: “셋째, 기도를 지키지 못할 때예요. 의식이 떨어져 가래를 못 뱉거나 흡인 위험이 크면, 삽관한 뒤 벤틸레이터를 연결해요.”
-- 슬라이드: ③ 기도 보호 불가 / 의식 저하(예: GCS 8점 이하), 가래 배출 어려움, 흡인 위험
+- 슬라이드: ③ 기도 보호 불가 / 의식 저하(예: GCS 8점 이하, 이것 하나로만 정하지는 않아요), 가래 배출 어려움, 흡인 위험
 - 웨이 동작: 듣기: 말하는 쪽을 보며 미소, 가끔 고개 끄덕임
 - 나이 동작: 손가락 셋을 펴고, 자기 목 앞을 가리킨 뒤 E-tube 모형을 들어 보임
 - 배경: 가상중환자실 1번 침대(민트·흰색, 벤틸레이터 화면과 환자 모니터가 보임, 환자는 얼굴 없이 이불과 손만)
@@ -88,7 +88,7 @@
 - 말하는 캐릭터: 웨이 선생님(고양이)
 - 웨이 대사: “넷째, 숨 쉬는 일이 너무 많을 때예요. 호흡수가 아주 빠르고 목과 어깨 근육까지 쓰며 숨이 가쁘면, 곧 지칠 수 있다는 신호예요.”
 - 나이 대사: 없음
-- 슬라이드: ④ 호흡 일 증가(work of breathing) / 빠른 호흡(예: 30회 이상), 보조근 사용, 땀, 말을 끊어서 함
+- 슬라이드: ④ 호흡 일 증가(work of breathing) / 빠른 호흡(예: 분당 35회 이상), 보조근 사용, 땀, 말을 끊어서 함
 - 웨이 동작: 어깨를 들썩이며 숨찬 흉내를 내고, 이마의 땀을 닦는 시늉
 - 나이 동작: 듣기: 말하는 쪽을 보며 미소, 가끔 고개 끄덕임
 - 배경: 가상중환자실 1번 침대(민트·흰색, 벤틸레이터 화면과 환자 모니터가 보임, 환자는 얼굴 없이 이불과 손만)
@@ -126,7 +126,8 @@
 
 ---
 
-## 대표님 확인이 필요한 것
+## 근거
 
-- 기도 보호 불가 예시로 'GCS 8점 이하'를 슬라이드에 넣었어요. 넣어도 될까요?
-- 호흡 일 증가 예시로 '호흡수 30회 이상'을 넣었어요. 숫자를 빼고 '아주 빠른 호흡'으로만 둘까요?
+- 적용 이유 네 가지(산소화 실패·환기 실패·기도 보호 불가·호흡 일 증가): [StatPearls, Mechanical Ventilation](https://www.ncbi.nlm.nih.gov/books/NBK539742/), [MSD 매뉴얼 전문가용, Overview of Mechanical Ventilation](https://www.merckmanuals.com/en-ca/professional/critical-care-medicine/respiratory-failure-and-mechanical-ventilation/overview-of-mechanical-ventilation).
+- GCS 8점 이하: 기도 보호가 어렵다고 보는 흔한 기준이에요. 다만 이 숫자 하나로만 삽관을 정하지 않는다는 의견도 있어 슬라이드에 함께 적었어요. [UCSF Hospital Handbook, Indications for Intubation](https://hospitalhandbook.ucsf.edu/node/176), [REBEL EM, GCS <8, Then Intubate?](https://rebelem.com/dogmalysis-gcs/).
+- 호흡수 35회 이상: 위 자료의 호흡 일 증가 신호와, 널스웨이 공식 자료 대조 문서(docs/content-audit/2026-12-23-official-sources.md)의 자발호흡시험 중단 기준(호흡수 35회 초과)에 맞췄어요. 처음 초안의 30회에서 바꿨어요.

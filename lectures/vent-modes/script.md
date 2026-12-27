@@ -46,7 +46,7 @@
 - 웨이 대사: “첫 번째는 VC-AC, 볼륨 조절 모드예요. 한 번에 넣을 양인 Vt와 호흡수를 정하면, 모든 숨을 그 양만큼 넣어 줘요.”
 - 나이 대사: 없음
 - 읽는 법: VC-AC(브이씨 에이씨), Vt(브이티, 일회호흡량)
-- 슬라이드: ① VC-AC(volume control-assist control, 볼륨 조절) / 정하는 것: Vt, RR, PEEP, FiO2 / 모든 숨 = 정한 양
+- 슬라이드: ① VC-AC(volume control-assist control, 볼륨 조절) / 정하는 것: Vt, RR, PEEP, FiO2 / 모든 숨 = 정한 양 / 현장에서는 CMV라고 불러요
 - 웨이 동작: 손가락 하나를 세우고, 화면의 Vt 숫자를 톡톡 가리킴
 - 나이 동작: 듣기: 말하는 쪽을 보며 미소, 가끔 고개 끄덕임
 - 배경: 벤틸레이터 화면 가까이(모드 이름·설정값·기도압 숫자가 크게 보임)
@@ -101,7 +101,7 @@
 - 웨이 대사: 없음
 - 나이 대사: “네 번째는 PSV, 압력 보조 모드예요. 숨은 환자분이 모두 시작하고, 기계는 들이쉴 때 압력으로 살짝 밀어 주기만 해요.”
 - 읽는 법: PSV(피에스브이)
-- 슬라이드: ④ PSV(pressure support ventilation, 압력 보조) / 숨은 모두 환자가 시작 / 장비에 따라 SPONT, CPAP+PS로 표시
+- 슬라이드: ④ PSV(pressure support ventilation, 압력 보조) / 숨은 모두 환자가 시작 / 장비 화면에는 SPONT로 표시
 - 웨이 동작: 듣기: 말하는 쪽을 보며 미소, 가끔 고개 끄덕임
 - 나이 동작: 손가락 넷을 펴고, 날개로 등을 살짝 밀어 주는 동작
 - 배경: 가상중환자실 1번 침대(민트·흰색, 벤틸레이터 화면과 환자 모니터가 보임, 환자는 얼굴 없이 이불과 손만)
@@ -120,9 +120,9 @@
 
 - 말하는 캐릭터: 나이 선생님(부엉이)
 - 웨이 대사: 없음
-- 나이 대사: “장비마다 모드 이름이 조금씩 달라요. 실습 장비에서는 VC-AC가 (S)CMV로 보이니, 처방과 화면 이름을 꼭 맞춰 봐요.”
-- 읽는 법: (S)CMV(에스 씨엠브이)
-- 슬라이드: 장비마다 이름이 달라요 / 실습 장비: VC-AC = (S)CMV, PSV = SPONT / 처방과 화면 이름 맞춰 보기
+- 나이 대사: “현장에서는 VC-AC를 CMV라고 많이 불러요. PSV는 장비 화면에 SPONT로 보이니, 처방과 화면 이름을 꼭 맞춰 봐요.”
+- 읽는 법: CMV(씨엠브이), SPONT(스폰트)
+- 슬라이드: 현장에서 부르는 이름 / VC-AC = CMV, PSV = SPONT(장비 화면 표시) / 처방과 화면 이름 맞춰 보기
 - 웨이 동작: 듣기: 말하는 쪽을 보며 미소, 가끔 고개 끄덕임
 - 나이 동작: 처방지와 벤틸레이터 화면을 번갈아 가리키며 하나씩 맞춰 보는 동작
 - 배경: 벤틸레이터 화면 가까이(모드 이름·설정값·기도압 숫자가 크게 보임)
@@ -139,7 +139,8 @@
 
 ---
 
-## 대표님 확인이 필요한 것
+## 확인 결과
 
-- 실습 장비(가상중환자실·벤틸레이터 실습) 화면 이름 기준으로 VC-AC = (S)CMV, PSV = SPONT로 적었어요. 대표님 병원에서 부르는 이름과 맞는지 봐 주세요.
+- 2026-12-27 대표님: 모드는 CMV, PSV, SPONT로 부른다 → VC-AC = CMV, PSV = 장비 화면 SPONT로 고침.
+- PSV와 SPONT: SPONT는 압력 보조(pressure support)로 자발 호흡을 돕는 모드 이름이에요. 참고: [Hamilton mode comparison(UPenn 교육자료)](https://www.med.upenn.edu/uphscovid19education/assets/user-content/documents/curricula/hamilton-mode-comparison.pdf), [Types of Spontaneous Modes](https://ecampusontario.pressbooks.pub/mechanicalventilators/chapter/types-of-spontaneous-modes/).
 - PRVC 같은 다른 모드는 이번 편에서 뺐어요. 넣고 싶은 모드가 있으면 알려 주세요.
