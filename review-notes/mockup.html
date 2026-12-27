@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>널스웨이 · 나만의 복습 노트 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#fff;--soft:#F3FAF7;--ink:#223A34;--sub:#4E5D58;--line:#DCEDE6;--line2:#C9E2D8;--accent:#1A7D68;--accent-soft:#E8F8F2;--aqua:#40B29A;--muted:#F1F6F4;--err:#C64A30;--paper:#FFFDF8;--hl:#FFF0A8;--pen:#2F5FD0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,"Pretendard Variable",system-ui,sans-serif;background:#E6F2ED;color:var(--ink);padding:32px 16px 60px}
+h1.page{font-size:22px;text-align:center;margin-bottom:6px}
+p.lead{text-align:center;color:var(--sub);font-size:14px;margin-bottom:28px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-size:14px;font-weight:700;color:var(--accent)}
+.ph{width:390px;height:844px;background:var(--bg);border-radius:36px;overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(26,125,104,.18);display:flex;flex-direction:column}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600;flex:none}
+.top{display:flex;align-items:center;gap:10px;padding:6px 18px 12px;flex:none}
+.top .back{font-size:22px;color:var(--sub);width:24px}
+.top .t{font-size:17px;font-weight:700;flex:1}
+.top .ic{font-size:13px;color:var(--accent);font-weight:600}
+.body{flex:1;overflow:hidden;padding:0 18px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pill.gray{background:var(--muted);color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;font-size:16px}
+.btn.line{background:#fff;color:var(--accent);border:1.5px solid var(--line2)}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img{width:54px;height:54px;border-radius:50%;background:var(--accent-soft);flex:none}
+.say .bub{background:var(--soft);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:15px;line-height:1.55}
+.say .who{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:3px}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+/* 1 */
+.done-hero{text-align:center;padding:18px 0 14px}
+.done-hero .ok{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:800}
+.done-hero h2{font-size:22px;line-height:1.35}
+.done-hero p{font-size:14px;color:var(--sub);margin-top:6px}
+.mini-book{display:flex;gap:14px;align-items:center}
+.mini-book .cov{width:92px;height:104px;border-radius:6px 10px 10px 6px;background:linear-gradient(160deg,#40B29A,#1A7D68);color:#fff;padding:10px 8px;font-size:11px;font-weight:700;line-height:1.35;box-shadow:inset 6px 0 0 rgba(0,0,0,.12),0 4px 10px rgba(26,125,104,.25);flex:none}
+.mini-book .cov b{display:block;font-size:13px;margin-top:20px}
+.mini-book ul{list-style:none;font-size:14px;line-height:1.75;color:var(--sub)}
+.mini-book ul li::before{content:"· ";color:var(--accent);font-weight:800}
+.lock{font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
+/* 2 cover */
+.book{background:var(--paper);border:1px solid #EFE8D8;border-radius:6px 18px 18px 6px;box-shadow:inset 10px 0 0 #F2ECDD,0 6px 20px rgba(60,50,20,.08);padding:22px 20px 18px 28px;height:100%;position:relative}
+.cover-band{background:linear-gradient(160deg,#40B29A,#1A7D68);color:#fff;border-radius:12px;padding:18px 16px}
+.cover-band .k{font-size:12px;opacity:.9;font-weight:600;letter-spacing:.3px}
+.cover-band h2{font-size:22px;line-height:1.35;margin:6px 0 8px}
+.cover-band .d{font-size:13px;opacity:.92}
+.toc{margin-top:18px}
+.toc h3{font-size:14px;color:var(--sub);margin-bottom:8px}
+.toc .it{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line2);font-size:15px}
+.toc .it .n{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.toc .it .x{flex:1}
+.toc .it .tag{font-size:11px;font-weight:700;color:var(--err);background:#FDEDE8;border-radius:99px;padding:2px 8px}
+.toc .it .memo{font-size:11px;color:#8A6D00;background:#FFF6C9;border-radius:99px;padding:2px 8px}
+.pts{display:flex;gap:10px;margin-top:14px}
+.pts .p{flex:1;background:var(--soft);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--sub)}
+.pts .p b{display:block;font-size:18px;color:var(--ink)}
+/* 3 page */
+.pg-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);margin-bottom:8px}
+.pg h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+.pg p,.pg li{font-size:15px;line-height:1.7}
+.pg ol{padding-left:20px;margin:6px 0 10px}
+.mark{background:linear-gradient(transparent 45%,var(--hl) 45%);padding:0 2px}
+.key{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+.key .h{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.mine{border:1.5px solid #F2C9BD;background:#FFF8F5;border-radius:12px;padding:12px 14px;margin:10px 0}
+.mine .h{font-size:12px;font-weight:800;color:var(--err);margin-bottom:4px}
+.mine p{font-size:14px;line-height:1.6}
+.sticky{position:absolute;right:14px;top:520px;width:190px;background:#FFF3A6;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 4px 10px rgba(0,0,0,.12);transform:rotate(2.5deg);border-radius:2px;font-family:"Nanum Pen Script",Pretendard,sans-serif}
+.sticky small{display:block;color:#8A6D00;font-size:11px;margin-top:4px}
+.ink{position:absolute;left:0;top:0;pointer-events:none}
+.tool{flex:none;border-top:1px solid var(--line);padding:10px 14px 24px;display:flex;align-items:center;gap:6px;background:#fff}
+.tool .tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--sub);padding:6px 0;border-radius:10px}
+.tool .tb .i{font-size:20px;line-height:1}
+.tool .tb.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;font-size:13px;color:var(--sub);flex:none}
+.pager .bar{flex:1;height:4px;background:var(--muted);border-radius:4px;margin:0 12px;position:relative}
+.pager .bar i{position:absolute;left:0;top:0;bottom:0;width:60%;background:var(--aqua);border-radius:4px}
+.colors{display:flex;gap:8px;align-items:center;padding:8px 18px 0;flex:none}
+.colors span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.colors .on{box-shadow:0 0 0 2px var(--accent)}
+.colors em{font-style:normal;font-size:12px;color:var(--sub);margin-left:auto}
+/* 4 memo sheet */
+.dim{position:absolute;inset:0;background:rgba(20,40,35,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 18px 28px}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:var(--line2);margin:0 auto 14px}
+.sheet h3{font-size:17px;margin-bottom:4px}
+.sheet .sub{font-size:13px;color:var(--sub);margin-bottom:12px}
+.ta{border:1.5px solid var(--line2);border-radius:14px;padding:12px;font-size:15px;line-height:1.65;min-height:150px}
+.ta .bad{background:#FDE3DC;border-bottom:2px solid var(--err);border-radius:3px;padding:0 2px}
+.warn{display:flex;gap:10px;background:#FFF8F5;border:1px solid #F2C9BD;border-radius:12px;padding:12px;margin:12px 0;font-size:13px;line-height:1.55}
+.warn b{color:var(--err)}
+.warn .acts{display:flex;gap:8px;margin-top:8px}
+.warn .acts span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid #F2C9BD;color:var(--err)}
+.warn .acts span.p{background:var(--err);color:#fff;border-color:var(--err)}
+.where{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.where span{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--sub)}
+.where span.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.rule{font-size:12px;color:var(--sub);line-height:1.6;margin-top:10px}
+/* 5 shelf */
+.search{height:44px;border-radius:12px;background:var(--muted);display:flex;align-items:center;padding:0 14px;color:#8A9A95;font-size:14px;margin-bottom:12px}
+.chips{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.chips span{font-size:13px;padding:7px 12px;border-radius:99px;background:var(--muted);color:var(--sub)}
+.chips span.on{background:var(--ink);color:#fff;font-weight:700}
+.revisit{display:flex;align-items:center;gap:12px;background:#FFF8F5;border:1px solid #F2C9BD;border-radius:16px;padding:14px;margin-bottom:16px}
+.revisit .n{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--err);font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;border:1px solid #F2C9BD}
+.revisit .x{flex:1;font-size:14px;line-height:1.5}
+.revisit .x b{font-size:15px}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bk{border-radius:6px 14px 14px 6px;padding:12px 12px 10px 16px;height:150px;color:#fff;position:relative;box-shadow:inset 7px 0 0 rgba(0,0,0,.12),0 4px 12px rgba(26,125,104,.18);display:flex;flex-direction:column}
+.bk .k{font-size:11px;opacity:.9;font-weight:600}
+.bk b{font-size:15px;line-height:1.35;margin-top:6px}
+.bk .m{margin-top:auto;font-size:11px;opacity:.92;display:flex;gap:6px;flex-wrap:wrap}
+.bk .m i{font-style:normal;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 7px}
+.c1{background:linear-gradient(160deg,#40B29A,#1A7D68)}.c2{background:linear-gradient(160deg,#6FB7E0,#2F7FB8)}.c3{background:linear-gradient(160deg,#F0A77F,#D0674A)}.c4{background:linear-gradient(160deg,#B6A6E8,#7A64C8)}
+.soon{margin-top:14px;display:flex;align-items:center;gap:10px;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--sub)}
+.tab{flex:none;height:72px;border-top:1px solid var(--line);display:flex;padding-bottom:12px}
+.tab div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#8A9A95;gap:2px}
+.tab div .i{font-size:20px}
+.tab div.on{color:var(--accent);font-weight:700}
+.note-mock{font-size:12px;color:var(--sub);text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<h1 class="page">나만의 복습 노트 · 휴대폰 화면 시안</h1>
+<p class="lead">가상 부서·케이스 실습이 끝나면 요약 노트가 자동으로 만들어지고,<br>전자책처럼 넘겨 보며 형광펜·필기·메모로 나만의 요약노트를 만들어요. (예시 화면, 사이트 미공개)</p>
+<div class="row">
+
+<!-- 1 실습 끝 -->
+<div class="wrap"><div class="cap">① 실습이 끝나면</div>
+<div class="ph" id="s1">
+ <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="back">‹</span><span class="t">가상중환자실 · 이브닝</span></div>
+ <div class="body">
+  <div class="done-hero"><div class="ok">✓</div><h2>이브닝 근무를<br>끝까지 마쳤어요</h2><p>4명 라운딩 · 벤트 고압 알람 · 승압제 조절</p></div>
+  <div class="say" style="margin-bottom:16px"><img src="img/cat-head.png" alt=""><div><div class="who">웨이 선생님</div><div class="bub">오늘 근무 내용을 <b>복습 노트</b>로 정리해 뒀어요. 헷갈렸던 두 곳은 따로 표시해 뒀으니 퇴근길에 한 번만 넘겨 봐요.</div></div></div>
+  <div class="card">
+   <div class="mini-book"><div class="cov">복습 노트<b>가상<br>중환자실<br>이브닝</b></div>
+   <ul><li>근무 시작 라운딩</li><li>알람 두 개, 누구부터?</li><li>벤트 고압 알람 · DOPE</li><li>흡인 · 승압제 · 노티</li></ul></div>
+   <div style="display:flex;gap:6px;margin-top:12px"><span class="pill">5장 · 3분</span><span class="pill" style="background:#FDEDE8;color:#C64A30">다시 볼 곳 2</span></div>
+  </div>
+  <div class="btn" style="margin-top:16px">복습 노트 열기</div>
+  <div class="btn line" style="margin-top:10px">다음 실습으로</div>
+  <div class="lock">🔒 복습 노트는 구독 회원 기능이에요</div>
+ </div>
+</div></div>
+
+<!-- 2 표지·목차 -->
+<div class="wrap"><div class="cap">② 노트 표지와 목차</div>
+<div class="ph" id="s2">
+ <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="back">‹</span><span class="t">복습 노트</span><span class="ic">목차</span></div>
+ <div class="body" style="padding-bottom:16px">
+  <div class="book">
+   <div class="cover-band"><div class="k">NURSE WAY · 복습 노트</div><h2>가상중환자실<br>이브닝 근무</h2><div class="d">2026.12.27 · 내과계 중환자실 · 환자 4명</div></div>
+   <div class="toc"><h3>목차</h3>
+    <div class="it"><span class="n">1</span><span class="x">근무 시작 라운딩<br><small style="color:#4E5D58">당뇨병성 케톤산증 · 인슐린 주입</small></span></div>
+    <div class="it"><span class="n">2</span><span class="x">알람 두 개, 누구부터?</span><span class="tag">다시 볼 곳</span></div>
+    <div class="it"><span class="n">3</span><span class="x">벤트 고압 알람 · DOPE<br><small style="color:#4E5D58">폐렴 · 기계환기</small></span><span class="memo">메모 2</span></div>
+    <div class="it"><span class="n">4</span><span class="x">흡인하기</span></div>
+    <div class="it"><span class="n">5</span><span class="x">승압제 조절 · 노티<br><small style="color:#4E5D58">폐렴 · 패혈성 쇼크</small></span><span class="tag">다시 볼 곳</span></div>
+   </div>
+   <div class="pts"><div class="p"><b>2</b>다시 볼 곳</div><div class="p"><b>3</b>내 필기·메모</div><div class="p"><b>5장</b>약 3분</div></div>
+  </div>
+ </div>
+</div></div>
+
+<!-- 3 본문 + 필기 -->
+<div class="wrap"><div class="cap">③ 넘겨 보며 형광펜·필기</div>
+<div class="ph" id="s3">
+ <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="back">‹</span><span class="t">3장 · 벤트 고압 알람</span><span class="ic">완료</span></div>
+ <div class="colors"><span style="background:#2F5FD0" class="on"></span><span style="background:#C64A30"></span><span style="background:#223A34"></span><span style="background:#FFE36E"></span><em>펜 · 파랑 · 굵기 2</em></div>
+ <div class="body" style="position:relative;padding-top:10px">
+  <div class="pg">
+   <div class="pg-h"><span>폐렴 · 기계환기 환자</span><span>3 / 5</span></div>
+   <h2>벤트 고압 알람이 울리면</h2>
+   <p>기도압이 평소 26에서 <b>42</b>로 오르고 SpO2 86%. 숫자만 보지 말고 <span class="mark">튜브 깊이 · 양쪽 가슴 · 호흡음을 같이 봐요.</span></p>
+   <div class="key"><div class="h">핵심 한 줄</div>벤트 환자 급변 = 떼고 <b>100% 앰부백</b> → DOPE 확인</div>
+   <ol><li><b>D</b>isplacement 튜브 빠짐</li><li><b>O</b>bstruction 막힘(가래)</li><li><b>P</b>neumothorax 기흉</li><li><b>E</b>quipment 장비 문제</li></ol>
+   <p style="font-size:14px;color:#4E5D58">앰부백이 뻑뻑하면 환자 쪽, 쉬우면 기계 쪽 문제예요.</p>
+   <div class="mine"><div class="h">내가 고른 답 · 다시 볼 곳</div><p>처음에 "FiO2만 100%로 올리고 지켜본다"를 골랐어요. 막힌 곳이 있으면 산소 농도를 올려도 폐까지 가지 못해요.</p></div>
+  </div>
+  <svg class="ink" width="354" height="620" viewBox="0 0 354 620">
+   <ellipse cx="118" cy="238" rx="104" ry="18" fill="none" stroke="#C64A30" stroke-width="2.2" transform="rotate(-2 118 238)"/>
+   <path d="M232 236 L 262 236 M232 236 l8 -6 M232 236 l8 6" fill="none" stroke="#2F5FD0" stroke-width="2.4" stroke-linecap="round"/>
+   <text x="268" y="242" font-size="16" fill="#2F5FD0" font-style="italic">오늘 이거!</text>
+   <path d="M24 342 q5 -8 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="#2F5FD0" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div class="sticky">흡인 전후로 산소 충분히, 15초 넘기지 않기 ✔<small>내 메모 · 12.27</small></div>
+ </div>
+ <div class="pager"><span>‹ 이전</span><div class="bar"><i></i></div><span>다음 ›</span></div>
+ <div class="tool">
+  <div class="tb"><span class="i">🖍</span>형광펜</div>
+  <div class="tb on"><span class="i">✏️</span>펜</div>
+  <div class="tb"><span class="i">🗒</span>메모</div>
+  <div class="tb"><span class="i">⌫</span>지우개</div>
+  <div class="tb"><span class="i">↺</span>되돌리기</div>
+ </div>
+</div></div>
+
+<!-- 4 메모 + 환자 정보 보호 -->
+<div class="wrap"><div class="cap">④ 메모 쓰기 · 환자 정보 지키기</div>
+<div class="ph" id="s4">
+ <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="back">‹</span><span class="t">3장 · 벤트 고압 알람</span></div>
+ <div class="body" style="opacity:.5">
+  <div class="pg"><div class="pg-h"><span>폐렴 · 기계환기 환자</span><span>3 / 5</span></div><h2>벤트 고압 알람이 울리면</h2><p>기도압이 평소 26에서 42로 오르고 SpO2 86%…</p></div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <h3>메모 남기기</h3>
+  <div class="sub">이 문장에 붙는 나만의 메모예요. 나만 볼 수 있어요.</div>
+  <div class="where"><span class="on">이 문장에 붙이기</span><span>이 장 맨 아래</span><span>노트 첫 장</span></div>
+  <div class="ta">오늘 실제 근무에서도 비슷했음. <span class="bad">김민수 환자</span> <span class="bad">805호</span> 흡인 후 기도압 28로 내려감. 다음엔 앰부백부터!</div>
+  <div class="warn"><span style="font-size:20px">⚠️</span><div><b>실제 환자를 알아볼 수 있는 내용 같아요.</b><br>이름 · 병실 호수 · 등록번호 · 병원 이름은 적지 말아 주세요. 상황과 배운 점만 남겨요.
+   <div class="acts"><span class="p">○○로 가리고 저장</span><span>직접 고치기</span></div></div></div>
+  <div class="btn">저장</div>
+  <div class="rule">널스웨이 노트에는 실제 환자 정보를 저장하지 않아요. 저장 전에 이름·호수·번호처럼 보이는 글자를 한 번 더 확인해요.</div>
+ </div>
+</div></div>
+
+<!-- 5 나의 노트 서재 -->
+<div class="wrap"><div class="cap">⑤ 나의 노트 서재</div>
+<div class="ph" id="s5">
+ <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+ <div class="top"><span class="t" style="font-size:20px">나의 복습 노트</span><span class="ic">정렬</span></div>
+ <div class="body">
+  <div class="search">🔍 노트·내 메모에서 찾기 (예: DOPE, 승압제)</div>
+  <div class="chips"><span class="on">전체 6</span><span>가상 부서</span><span>케이스</span><span>메모 있는 노트</span></div>
+  <div class="revisit"><div class="n">5</div><div class="x"><b>다시 볼 곳 모아 보기</b><br>여러 노트에서 헷갈렸던 곳만 한 권으로</div><span style="color:#C64A30;font-size:20px">›</span></div>
+  <div class="shelf">
+   <div class="bk c1"><span class="k">가상중환자실</span><b>이브닝 근무</b><div class="m"><i>12.27</i><i>메모 3</i></div></div>
+   <div class="bk c3"><span class="k">케이스 실습</span><b>급성 심근경색</b><div class="m"><i>12.26</i><i>다시 볼 곳 1</i></div></div>
+   <div class="bk c2"><span class="k">가상병동</span><b>심장내과 데이 근무</b><div class="m"><i>12.25</i></div></div>
+   <div class="bk c4"><span class="k">가상응급실</span><b>흉통 환자 분류</b><div class="m"><i>12.24</i><i>메모 1</i></div></div>
+  </div>
+  <div class="soon"><span style="font-size:18px">📄</span><span>PDF로 내려받기 · 주간 복습 리포트 연결은 준비 중이에요</span></div>
+ </div>
+ <div class="tab"><div><span class="i">⌂</span>홈</div><div><span class="i">▦</span>실습</div><div class="on"><span class="i">📖</span>노트</div><div><span class="i">💬</span>라운지</div><div><span class="i">☺</span>내 화면</div></div>
+</div></div>
+
+</div>
+<p class="note-mock">예시 화면이에요. 환자 이름은 모두 가상이며, 사이트에는 아직 공개하지 않았어요.</p>
+</body>
+</html>
