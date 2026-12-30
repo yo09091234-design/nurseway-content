@@ -1,6 +1,6 @@
 # 게시 승인 요청: 2027 새해 캠페인 (대표 심이베님)
 
-상태: **AWAITING_APPROVAL** · 승인 전에는 게시 · 자동 게시 · 예약 발행하지 않아요. GitHub 업로드는 게시 승인이 아니에요.
+상태: **APPROVED** (2026-12-30 19:06 KST 대표님 "전부 승인") · 게시는 아래 제안 일정대로. 3번은 1/3 오픈 확인 뒤 reel.mp4, 오픈이 늦어지면 reel-preopen.mp4.
 
 | # | 콘텐츠 | 파일 | 길이 · 장수 | 제안 일정 |
 |---|---|---|---|---|
@@ -9,6 +9,7 @@
 | 3 | 가상병동 첫 출근 릴스 | reel-02-virtual-ward/reel.mp4 · cover.png · subtitles.srt · caption.txt | 54초 | 1/3, 오픈 확인 뒤 |
 | 3-대체 | 오픈이 늦어질 때 판 | reel-02-virtual-ward/reel-preopen.mp4 · caption-preopen.txt | 58초 | 오픈 연기 시 |
 
+게시 미리보기: post-preview/01~03.png, all.jpg
 미리보기: cardnews/preview.jpg, reel-01-prelaunch/preview.jpg, reel-02-virtual-ward/preview.jpg
 검수 결과: review.md
 
