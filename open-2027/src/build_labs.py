@@ -56,7 +56,7 @@ D.card(7, f"""
 <div class="grid">
 <div><h3>하이플로</h3><p>Airvo 2 회로 연결 ·<br>온도 · 유량 · FiO2</p></div>
 <div><h3>벤틸레이터</h3><p>회로 조립 · 모드 4가지 ·<br>알람 대처</p></div>
-<div><h3>CRRT · ECMO</h3><p>프라이밍 · 치료 값 ·<br>콘솔 수치 읽기</p></div>
+<div><h3>CRRT</h3><p>세트 장착 · 프라이밍 ·<br>치료 값 입력</p></div>
 <div><h3>A-line</h3><p>영점 · 변환기 높이 ·<br>ABGA 채혈</p></div>
 <div><h3>홈벤틸레이터</h3><p>가정용 회로 ·<br>배터리 전환 알람</p></div>
 <div><h3>세트 · 의료기구</h3><p>드레싱 · 봉합 · 도뇨 ·<br>흉관 · C-line</p></div>

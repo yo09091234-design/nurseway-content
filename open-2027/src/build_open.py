@@ -17,7 +17,7 @@ D.card(2, """
 <div><h3><b>01</b>무료 자가진단</h3><p>가상 근무 한 번으로<br>내 판단 알아보기</p></div>
 <div><h3><b>02</b>학습 플랜</h3><p>오늘 할 공부를<br>하루 한 칸씩</p></div>
 <div><h3><b>03</b>가상 부서 근무</h3><p>병동 · 중환자실 ·<br>응급실 · 수술실</p></div>
-<div><h3><b>04</b>의료장비 세팅</h3><p>펌프 · 벤틸레이터 ·<br>CRRT · ECMO</p></div>
+<div><h3><b>04</b>의료장비 세팅</h3><p>펌프 · 벤틸레이터 ·<br>하이플로 · CRRT</p></div>
 <div><h3><b>05</b>케이스 실습</h3><p>진단명으로 찾아<br>근무 흐름대로</p></div>
 <div><span class="soon">오픈 예정</span><h3><b>06</b>짧은 강의</h3><p>막힌 곳만<br>짧게 바로 보기</p></div>
 </div>
@@ -56,7 +56,7 @@ D.card(6, f"""
 <h2><span class="no">04</span> 의료장비 세팅</h2>
 <p class="lead s">3D 장비를 직접 눌러 보며 연결 · 설정 · 알람까지<br>연습 모드에선 선생님이 한 단계씩 알려 줘요</p>
 <div class="trio">{shot('pump1', 520, '3D 장비 살펴보기', pos='center')}{shot('pumppanel', 520, '버튼 직접 누르기', pos='center')}</div>
-<div class="tags"><span>Airvo 2</span><span>펌프 3종</span><span>벤틸레이터</span><span>홈벤트</span><span>CRRT</span><span>ECMO</span><span>A-line</span></div>
+<div class="tags"><span>Airvo 2</span><span>펌프 3종</span><span>벤틸레이터</span><span>홈벤트</span><span>CRRT</span><span>A-line</span></div>
 """, stage_top=100)
 
 D.card(7, f"""
