@@ -16,7 +16,7 @@ D.card(2, """
 <div class="grid">
 <div><h3><b>01</b>무료 자가진단</h3><p>가상 근무 한 번으로<br>내 판단 알아보기</p></div>
 <div><h3><b>02</b>학습 플랜</h3><p>오늘 할 공부를<br>하루 한 칸씩</p></div>
-<div><h3><b>03</b>가상 부서 근무</h3><p>병동 · 응급실 ·<br>수술실 · 중환자실</p></div>
+<div><h3><b>03</b>가상 부서 근무</h3><p>병동 · 중환자실 ·<br>응급실 · 수술실</p></div>
 <div><h3><b>04</b>의료장비 세팅</h3><p>펌프 · 벤틸레이터 ·<br>CRRT · ECMO</p></div>
 <div><h3><b>05</b>케이스 실습</h3><p>진단명으로 찾아<br>근무 흐름대로</p></div>
 <div><span class="soon">오픈 예정</span><h3><b>06</b>짧은 강의</h3><p>막힌 곳만<br>짧게 바로 보기</p></div>
@@ -49,7 +49,7 @@ D.card(5, f"""
 <h2><span class="no">03</span> 가상 부서 근무</h2>
 <p class="lead s">3D 병동을 걸어 다니며<br>가상 전산(EMR)으로 근무 하나를 끝까지</p>
 {shot('icu3d', 530, '가상중환자실 · 간호사 스테이션', m=True, pos='center', bot=True)}
-<div class="tags"><span><b>병동</b> 이브닝</span><span><b>응급실</b> 가슴 통증</span><span><b>수술실</b> 체크리스트</span><span><b>중환자실</b> 벤트 알람</span></div>
+<div class="tags"><span>병동</span><span>중환자실</span><span>응급실</span><span>수술실</span></div>
 """, stage_top=100)
 
 D.card(6, f"""
