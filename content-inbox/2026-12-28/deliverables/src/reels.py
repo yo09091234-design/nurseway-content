@@ -67,7 +67,7 @@ R1 = dict(name="reel-01-prelaunch", title="신규간호사, 무엇부터 공부�
      chips([("1", "환자 파악", "진단명 · 검사 · 처방"), ("2", "인수인계", "무엇을 어떤 순서로"), ("3", "낯선 의료장비", "펌프 · 하이플로 · 벤트")]), ""),
     ("간호학생, 신규간호사, 부서를 옮긴 간호사에게 필요한 공부는 서로 다를 수 있어요.",
      "필요한 공부는<br><b>사람마다 달라요</b>",
-     chips([("A", "간호학생", "실습 · 국시 준비"), ("B", "신규간호사", "입사 전 · 독립 전"), ("C", "부서 이동", "새 부서의 환자 · 장비")]), ""),
+     chips([("A", "간호학생", "실습 · 케이스 스터디"), ("B", "신규간호사", "입사 전 · 독립 전"), ("C", "부서 이동", "새 부서의 환자 · 장비")]), ""),
     ("널스웨이는 자가진단으로, 지금 잘하고 있는 부분과 더 연습하면 좋은 부분을 확인하고, 학습 방향을 찾아갈 수 있도록 준비했습니다.",
      "자가진단으로 <b>잘하는 부분</b>과<br><b>더 연습할 부분</b>을 확인해요",
      shot("check.png", y=110, h=880), "널스웨이 무료 자가진단 첫 화면"),
@@ -75,8 +75,8 @@ R1 = dict(name="reel-01-prelaunch", title="신규간호사, 무엇부터 공부�
      "나에게 맞는 <b>가상병동 · 장비 실습</b><br>추천 흐름을 만들고 있어요",
      shot("chq-1.png", y=150, h=880), "자가진단에서 근무 부서 · 연차를 골라요"),
     ("1월 1일, 널스웨이의 리뉴얼 오픈을 준비하고 있습니다.",
-     "<b>1월 1일</b><br>리뉴얼 오픈을 준비하고 있어요",
-     '<div class="big" style="top:150px">2027.<b>01.01</b></div><div class="kick" style="top:420px;font-size:52px">널스웨이 리뉴얼 오픈 준비 중</div>'
+     "<b>2027년 1월 1일</b><br>널스웨이 리뉴얼 오픈",
+     '<div class="big" style="top:150px">2027.<b>01.01</b></div><div class="kick" style="top:420px;font-size:52px">널스웨이 리뉴얼 오픈</div>'
      '<img class="pre" src="assets/logo.png" style="left:50%;transform:translateX(-50%);width:300px;bottom:150px;border-radius:70px">', ""),
     ("여러분은 어떤 임상 공부가 가장 막막한가요? 댓글로 알려주세요.",
      "어떤 임상 공부가 가장 막막한가요?<br><b>댓글</b>로 알려 주세요",
@@ -162,7 +162,7 @@ def build(R):
     total = starts[-1] + D[-1]
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for i, d in enumerate(D): cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", os.path.join(tmp, f"s{i}.png")]
-    for a in audio: cmd += ["-i", a]
+    cmd += ["-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
     fc = []
     for i, d in enumerate(D):
         fr = int(d * FPS) + 2
@@ -172,12 +172,8 @@ def build(R):
         off += D[i - 1] - XF
         fc.append(f"[{prev}][v{i}]xfade=transition=fade:duration={XF}:offset={off:.3f}[x{i}]"); prev = f"x{i}"
     n = len(D)
-    for i in range(n):
-        dl = int((starts[i] + (0.1 if i == 0 else 0.3)) * 1000)
-        fc.append(f"[{n+i}:a]adelay={dl}|{dl},aformat=channel_layouts=stereo[a{i}]")
-    fc.append("".join(f"[a{i}]" for i in range(n)) + f"amix=inputs={n}:normalize=0,apad,atrim=0:{total:.3f}[aout]")
     mp4 = os.path.join(out, f"{tag}.mp4")
-    cmd += ["-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+    cmd += ["-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-r", str(FPS), "-movflags", "+faststart", "-t", f"{total:.3f}", mp4]
     subprocess.run(cmd, check=True)
     # 자막(SRT): 내레이션 시간 그대로
