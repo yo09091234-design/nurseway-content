@@ -2,9 +2,9 @@
 import os, subprocess, html
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, "..", "deliverables", "post-preview")
 CSS = open(os.path.join(H, "reels.py")).read().split('CSS = """')[1].split('"""')[0].split("*{")[0]
-P = [("01-reel-prelaunch", "../deliverables/reel-01-prelaunch/cover.png", "../deliverables/reel-01-prelaunch/caption.txt", "릴스 · 55초", 1920, "12/31"),
+P = [("01-reel-prelaunch", "../deliverables/reel-01-prelaunch/cover.png", "../deliverables/reel-01-prelaunch/caption.txt", "릴스 · 23초", 1920, "12/31"),
      ("02-cardnews-roadmap", "../deliverables/cardnews/01.png", "../deliverables/cardnews/caption.txt", "카드뉴스 · 6장", 1350, "1/1~1/2"),
-     ("03-reel-virtual-ward", "../deliverables/reel-02-virtual-ward/cover.png", "../deliverables/reel-02-virtual-ward/caption.txt", "릴스 · 54초", 1920, "1/3 (오픈 확인 뒤)")]
+     ("03-reel-virtual-ward", "../deliverables/reel-02-virtual-ward/cover.png", "../deliverables/reel-02-virtual-ward/caption.txt", "릴스 · 26초", 1920, "1/3 (오픈 확인 뒤)")]
 pairs = []
 for name, img, cap, kind, ih, when in P:
     c = html.escape(open(os.path.join(H, cap)).read().strip()).replace("\n", "<br>")

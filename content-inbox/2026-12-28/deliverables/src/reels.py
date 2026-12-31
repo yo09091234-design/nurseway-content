@@ -7,7 +7,7 @@ import os, sys, json, asyncio, subprocess, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 DELIV = os.path.join(HERE, "..", "deliverables")
 VOICE, RATE = "ko-KR-SunHiNeural", "+8%"
-FPS, XF = 30, 0.35
+FPS, XF = 30, 0.2
 
 CSS = """
 @font-face{font-family:NSK;src:url(assets/NotoSansKR-500.ttf);font-weight:500}
@@ -156,7 +156,11 @@ def build(R):
     subprocess.run(["node", os.path.join(HERE, "shot.js"), "1080", "1920", *pairs], check=True)
     # 장면 길이 = 내레이션 + 앞 0.3초 + 뒤 0.7초 (첫 장면은 앞 0.1초로 바로 시작)
     lens = [dur(a) for a in audio]
-    D = [l + (0.1 if i == 0 else 0.3) + 0.7 + (XF if i < len(lens) - 1 else 0.6) for i, l in enumerate(lens)]
+    # 2026-12-31 사용자: 너무 느림 → 무음판이라 장면 길이를 자막 글자 수로 정함(2.3~3.8초)
+    import re as _re
+    caps = [len(_re.sub("<[^>]+>", "", c)) for _, c, _, _ in R["scenes"]]
+    D = [min(3.8, max(2.3, 1.2 + 0.075 * n)) + (XF if i < len(caps) - 1 else 0.5) for i, n in enumerate(caps)]
+    lens = [d - 0.5 for d in D]
     starts, t = [], 0.0
     for d in D: starts.append(t); t += d - XF
     total = starts[-1] + D[-1]
@@ -166,7 +170,7 @@ def build(R):
     fc = []
     for i, d in enumerate(D):
         fr = int(d * FPS) + 2
-        fc.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.035*in/{fr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[v{i}]")
+        fc.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.05*in/{fr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[v{i}]")
     prev, off = "v0", 0.0
     for i in range(1, len(D)):
         off += D[i - 1] - XF
@@ -179,7 +183,7 @@ def build(R):
     # 자막(SRT): 내레이션 시간 그대로
     srt = []
     for i, (say, cap, _, _) in enumerate(R["scenes"]):
-        a0 = starts[i] + (0.1 if i == 0 else 0.3)
+        a0 = starts[i] + (0.0 if i == 0 else 0.15)
         srt.append(f"{i+1}\n{ts(a0)} --> {ts(a0 + lens[i] + 0.3)}\n{cap.replace('<br>', chr(10)).replace('<b>', '').replace('</b>', '')}\n")
     open(os.path.join(out, f"{'subtitles' if tag == 'reel' else tag + '-subtitles'}.srt"), "w").write("\n".join(srt))
     print(R["name"], tag, f"{total:.1f}초", [round(x, 1) for x in lens])
