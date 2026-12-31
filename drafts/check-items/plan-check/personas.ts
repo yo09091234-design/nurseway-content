@@ -1,4 +1,4 @@
-import { ITEMS, itemsOf, setFor, recsFrom, labRefTitle, movedDept, PROFILE_KEY, V2, SETS } from "/home/user/nurseway/lib/check-items";
+import { ITEMS, itemsOf, setFor, recsFrom, fillTopics, labRefTitle, movedDept, PROFILE_KEY, V2, SETS } from "/home/user/nurseway/lib/check-items";
 import { personalPlan, weekPlanFor } from "/home/user/nurseway/lib/weekplan";
 import { labTitle } from "/home/user/nurseway/lib/growth";
 import { practiceFor } from "/home/user/nurseway/lib/my";
@@ -46,7 +46,7 @@ for (const p of P) {
   const set = setFor(p.dept, p.years, { tenure: p.tenure, stage: p.stage });
   const its = itemsOf(set);
   const wrongIds = (p.wrong as number[]).map((n) => its[n - 1].id);
-  const a: any = { [PROFILE_KEY]: { first: [set, p.tenure, p.stage], tries: 0 } };
+  const a: any = { [PROFILE_KEY]: { first: [set, p.tenure, p.stage, p.dept, p.sp ?? ""], tries: 0 } };
   for (const it of its) a[V2 + it.id] = { tries: wrongIds.includes(it.id) ? 2 : 1, first: [] };
   const { recs, soon, wrong } = recsFrom(a);
   const top = recs.slice(0, 3);
@@ -60,23 +60,24 @@ for (const p of P) {
   const flags: string[] = [];
   const labs = top.map((r) => r.lab);
   if (["응급실"].includes(p.dept) && !labs.includes("er")) flags.push("응급실인데 가상응급실 추천 없음");
-  if (p.dept === "수술실·회복실") flags.push("수술실 문항·추천 없음(가상수술실 연결 안 됨)");
-  if (["응급실","수술실·회복실","외래","기타"].includes(p.dept) && labs.includes("ward")) flags.push("병동 아닌데 가상병동이 추천됨");
-  if (p.sp && p.sp !== "cardio" && top.some((r) => r.lab === "ward-pts")) flags.push("근무 과가 달라도 순환기 환자 파악으로 연결");
-  if (p.sp && top.some((r) => r.lab === "cases" && ["stemi-pci","adhf"].includes(r.variant!) ) && p.sp !== "cardio") flags.push("근무 과와 다른 과 케이스");
+  if (p.dept === "수술실·회복실" && wrong.length && !labs.includes("or")) flags.push("수술실인데 가상수술실 추천 없음");
+  if (["응급실","수술실·회복실"].includes(p.dept) && labs.includes("ward")) flags.push("병동 아닌데 가상병동이 추천됨");
+  if (["외래","기타"].includes(p.dept) && labs.includes("ward")) flags.push("(남음) 외래·기타는 맞는 가상 부서가 없어 가상병동 추천");
+  if (p.sp && top.some((r) => r.lab === "ward-pts" && r.variant !== p.sp)) flags.push("근무 과가 달라도 순환기 환자 파악으로 연결");
+  { const CSP:any={"stemi-pci":"cardio","nstemi-cag":"cardio","adhf":"cardio","afib-rvr":"cardio","pna-cap":"pulmo","copd-ae":"pulmo","ugib":"gi"}; const o=top.filter((r)=>r.lab==="cases"&&p.sp&&CSP[r.variant!]!==p.sp); if(o.length) flags.push("(남음, 문항 주제가 그 질환) 다른 과 케이스: "+o.map(r=>r.variant).join(",")); }
   if (wrong.length && top.length === 0) flags.push("틀렸는데 추천 실습 0개");
-  else if (wrong.length && top.length < 3) flags.push(`추천 실습 ${top.length}개뿐, 계획 ${plan?.days.length}일`);
-  if (!wrong.length) flags.push("다 맞힘: 3일 계획");
-  if (p.dept === "간호대학생") flags.push("'간호대학생 문항은 준비 중' 문구가 뜸");
-  if (["외래","기타"].includes(p.dept)) flags.push(`'${p.dept} 문항은 준비 중' 안내`);
+  else if (wrong.length && top.length < 3) flags.push(`추천 실습 ${top.length}개 + 해설·근거 읽기 ${fillTopics(recs, soon).length}일, 계획 ${plan?.days.length}일`);
+  if (!wrong.length) flags.push("(대표님 결정) 다 맞힘: 3일 계획");
+  
+  
   if (top.every((r) => r.kind === "related") && top.length) flags.push("모두 '같이 보면 좋은' 실습(직접 연습 없음)");
   rows.push({ id: p.id, who: p.who, dept: p.dept + (p.sp ? ` · ${p.sp}` : ""), career: `${p.years} / ${p.tenure || "-"} / ${p.stage}`,
     set: SETS[set].label, moved: movedDept(p.years, { tenure: p.tenure, stage: p.stage }) ? "부서 옮김 안내" : "",
     wrong: wrong.map((w) => `${no(w.id)}번 ${CAT[w.cat]}: ${w.point}`).sort().join("\n") || "(없음)",
-    recs: top.map((r) => `${r.kind === "direct" ? "[바로 연습]" : "[같이 보면 좋은]"} ${labRefTitle(r, labTitle)} ← ${r.from.map(no).join("·")}번`).join("\n") || "(없음)",
+    recs: top.map((r) => `${r.kind === "direct" ? "[바로 연습]" : "[같이 보면 좋은]"} ${labRefTitle(r, labTitle)}${r.lab==="ward-pts"&&r.variant?"("+r.variant+")":""} ← ${r.from.map(no).join("·")}번`).join("\n") || "(없음)",
     soon: soon.map((s) => `${s.topic}(${no(s.from)}번)`).join(", "),
     plan: plan ? plan.days.map((d) => `${d.day}일차 ${d.title}`).join("\n") : "(다 맞힘) 결과지: 한 단계 위 실습 / 실제 근무에서 써 보기 / 실습 하나 고르기",
     v1, v1week, flags: flags.join("\n") });
 }
-writeFileSync("/tmp/verify/personas.json", JSON.stringify(rows, null, 1));
+writeFileSync("/tmp/verify/personas2.json", JSON.stringify(rows, null, 1));
 for (const r of rows) console.log(r.id, r.set, "|", r.recs.replace(/\n/g," ; "), "|", r.flags.replace(/\n/g," ; "));
