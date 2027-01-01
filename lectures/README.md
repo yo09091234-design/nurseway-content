@@ -6,8 +6,13 @@
 |---|---|---|
 | ward/ | 가상병동 체험강의 | ward |
 | case/ | 케이스 스터디 강의 | case |
-| vent-who/ | 벤틸레이터 짧은 강의 1 · 어떤 환자에게 적용하나요? | (새로) |
-| vent-modes/ | 벤틸레이터 짧은 강의 2 · 모드 알아보기 | (새로) |
-| vent-alarms/ | 벤틸레이터 짧은 강의 3 · 알람은 무슨 뜻일까? | (새로) |
 
-짧은 강의 시리즈 목록: [vent-series.md](vent-series.md)
+## 2분 강의
+
+제작 규격: [GUIDE.md](GUIDE.md) · 벤틸레이터 시리즈: [vent-series.md](vent-series.md)
+
+| 폴더 | 강의 | 제출 파일 |
+|---|---|---|
+| vent-who/ | 벤틸레이터는 어떤 환자에게 적용하나요? | lecture.mp4 · thumb.jpg · subtitles.vtt |
+| vent-modes/ | 벤틸레이터 모드 알아보기 | 〃 |
+| vent-alarms/ | 벤틸레이터 알람은 무슨 뜻일까? | 〃 |
